@@ -193,6 +193,7 @@ const openBindAdmins = (row: RoleRow) => {
                 border
                 :tree-props="{ children: 'children' }"
             >
+                <el-table-column width="64" />
                 <el-table-column label="ID" prop="id" width="80" />
                 <el-table-column label="识别码" prop="code" />
                 <el-table-column label="名称" prop="name" />
