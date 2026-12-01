@@ -116,7 +116,7 @@ const shellProps = computed(() =>
         ? {}
         : {
               padding: 'sm' as const,
-              minHeight: 'max(calc(100vh - 100px), 400px)',
+              fill: true,
           },
 )
 </script>

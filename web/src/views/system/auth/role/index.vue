@@ -3,6 +3,7 @@ import type { RoleRow } from '@/apis/system/auth/role'
 import * as roleApi from '@/apis/system/auth/role'
 import AddChildSvg from '@/assets/icons/add_child.svg'
 import BindAdminsSvg from '@/assets/icons/user-plus-fill.svg'
+import GaPage from '@/components/ga-page/index.vue'
 import GaSearchBar from '@/components/ga-search-bar/index.vue'
 import { useTreeCrud } from '@/composables/useTreeCrud'
 import AdminIndex from '@/views/system/auth/admin/index.vue'
@@ -145,9 +146,8 @@ const openBindAdmins = (row: RoleRow) => {
 </script>
 
 <template>
-    <div class="p-3">
-        <el-card style="min-height: max(calc(100vh - 100px), 400px)">
-            <ga-search-bar
+    <ga-page fill padding="sm">
+            <ga-search-bar class="shrink-0"
                 v-model:keyword="keyword"
                 :loading="loading"
                 keyword-placeholder="识别码 / 名称 / 描述"
@@ -183,8 +183,10 @@ const openBindAdmins = (row: RoleRow) => {
                     <el-button v-auth="'add'" type="primary" :icon="Plus" @click="openAdd">新增角色</el-button>
                 </template>
             </ga-search-bar>
+            <div class="h-0 min-h-0 flex-1 overflow-hidden">
             <el-table
                 v-loading="loading"
+                height="100%"
                 :data="displayTree"
                 row-key="id"
                 default-expand-all
@@ -247,6 +249,7 @@ const openBindAdmins = (row: RoleRow) => {
                     </template>
                 </el-table-column>
             </el-table>
+            </div>
             <edit-view
                 v-if="editController.show"
                 v-model="editController.show"
@@ -269,6 +272,5 @@ const openBindAdmins = (row: RoleRow) => {
                     embedded
                 />
             </el-dialog>
-        </el-card>
-    </div>
+    </ga-page>
 </template>

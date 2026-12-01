@@ -11,8 +11,8 @@ const { step, loading, historyVisible, tableVisible } = storeToRefs(store)
 </script>
 
 <template>
-    <div class="p-3">
-    <el-card v-loading="loading" class="!border-0" style="min-height: max(calc(100vh - 100px), 400px)">
+    <div class="box-border p-3" style="min-height: var(--ga-main-view-height)">
+    <el-card v-loading="loading" class="!border-0" style="min-height: calc(var(--ga-main-view-height) - 1.5rem)">
         <EntryPage
             v-if="step === 'entry'"
             @history="historyVisible = true"

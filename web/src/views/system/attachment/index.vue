@@ -82,7 +82,7 @@ const clickDel = (row: AttachmentRow) => {
 </script>
 
 <template>
-    <ga-page padding="sm" min-height="max(calc(100vh - 100px), 400px)">
+    <ga-page fill padding="sm">
     <ga-table
         v-model:page="page"
         v-model:limit="limit"

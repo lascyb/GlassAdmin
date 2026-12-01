@@ -2,6 +2,7 @@
 import { showError } from '@/apis/request'
 import type { SystemConfigRow } from '@/apis/system/config'
 import * as systemApi from '@/apis/system/config'
+import GaPage from '@/components/ga-page/index.vue'
 import { Plus, Edit, Delete } from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { onMounted, reactive, ref, computed } from 'vue'
@@ -129,14 +130,14 @@ const displayValue = (row: SystemConfigRow): string => {
 </script>
 
 <template>
-    <div class="p-3">
-    <el-card v-loading="loading" style="min-height: max(calc(100vh - 100px), 400px)">
-        <div class="flex items-center justify-between p-4 pb-2">
+    <ga-page v-loading="loading" fill padding="sm">
+        <div class="flex shrink-0 items-center justify-between pb-2">
             <div class="text-base font-medium">系统配置</div>
             <el-button v-auth="'add'" type="primary" :icon="Plus" @click="clickAdd">新增配置</el-button>
         </div>
 
-        <el-tabs v-model="activeGroup" class="px-4">
+        <div class="min-h-0 flex-1 overflow-auto">
+        <el-tabs v-model="activeGroup">
             <el-tab-pane v-for="g in groups" :key="g" :label="g" :name="g">
                 <el-table :data="groupConfigs[g]" border stripe size="small">
                     <el-table-column prop="key" label="键名" min-width="140" show-overflow-tooltip />
@@ -174,7 +175,7 @@ const displayValue = (row: SystemConfigRow): string => {
             <el-empty v-if="!groups.length" description="暂无配置分组" />
         </el-tabs>
 
+        </div>
         <config-edit v-if="editController.show" v-model="editController.show" :id="editController.id" :groups="groups" @saved="onSaved" />
-    </el-card>
-    </div>
+    </ga-page>
 </template>

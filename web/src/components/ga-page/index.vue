@@ -7,12 +7,18 @@ withDefaults(
         shadow?: 'always' | 'hover' | 'never'
         /** padding 内边距变体 */
         padding?: 'none' | 'sm' | 'md' | 'lg'
-        /** minHeight 最小高度 */
+        /**
+         * fill 撑满主视口。
+         * 高度用布局上的 --ga-main-view-height，表格在卡片内滚动。
+         */
+        fill?: boolean
+        /** minHeight 最小高度。页面可以继续长高，由主区域滚动 */
         minHeight?: string
     }>(),
     {
         shadow: 'never',
         padding: 'md',
+        fill: false,
         minHeight: '',
     },
 )
@@ -28,10 +34,13 @@ const paddingVar: Record<string, string> = {
 <template>
     <div
         class="ga-page"
-        :class="{ 'ga-page--stretch': !!minHeight }"
+        :class="{
+            'ga-page--fill': fill,
+            'ga-page--min': !fill && !!minHeight,
+        }"
         :style="{
             padding: paddingVar[padding],
-            '--ga-page-stretch-height': minHeight || undefined,
+            '--ga-page-min-height': !fill && minHeight ? minHeight : undefined,
         }"
     >
         <el-card :shadow="shadow" :body-style="padding === 'none' ? 'padding:0' : undefined">
@@ -44,28 +53,37 @@ const paddingVar: Record<string, string> = {
 </template>
 
 <style scoped>
-.ga-page--stretch {
+.ga-page--fill,
+.ga-page--min {
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
-    /* 同时写成 height，flex 子项才能分到视口剩余高度；只写 min-height 时表格撑不满 */
-    height: var(--ga-page-stretch-height);
-    min-height: var(--ga-page-stretch-height);
+}
+
+/* 列表页锁在主视口内，避免主区域跟着表格一起滚 */
+.ga-page--fill {
+    height: var(--ga-main-view-height);
+    max-height: var(--ga-main-view-height);
     overflow: hidden;
 }
 
-.ga-page--stretch :deep(.el-card) {
-    flex: 1;
+.ga-page--fill :deep(.el-card),
+.ga-page--fill :deep(.el-card__body) {
+    flex: 1 1 auto;
     display: flex;
     flex-direction: column;
     min-height: 0;
+    overflow: hidden;
 }
 
-.ga-page--stretch :deep(.el-card__body) {
-    flex: 1;
+/* 仪表盘、表单页只保证至少铺满，内容更高时交给主区域滚动 */
+.ga-page--min {
+    min-height: var(--ga-page-min-height);
+}
+
+.ga-page--min :deep(.el-card) {
+    flex: 1 1 auto;
     display: flex;
     flex-direction: column;
-    min-height: 0;
-    overflow: auto;
 }
 </style>

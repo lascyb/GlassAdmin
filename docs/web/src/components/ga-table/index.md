@@ -17,7 +17,7 @@ import GaTable from '@/components/ga-table/index.vue'
 ## 推荐使用场景
 
 - 管理端标准列表：工具栏 + 表 + 分页，列仍手写 `el-table-column`。分页状态用 [usePaginatedList](../../composables/usePaginatedList.md)。
-- 需要 `fill` 与 [ga-page](../ga-page/index.md) 一起撑满视口时。
+- 需要 `fill` 与 [ga-page](../ga-page/index.md) 的 `fill` 一起撑满主视口时。嵌在个人中心这类会继续长高的卡片里时设 `:fill="false"`。
 - 只要表、不要分页壳，或要用未透传的 `row-key` / `span-method`：直接 `el-table`。
 - 一次拉整棵树（角色、规则）：[useTreeCrud](../../composables/useTreeCrud.md)，不用本组件。
 

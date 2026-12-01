@@ -140,7 +140,7 @@ const submitPassword = async () => {
 </script>
 
 <template>
-    <div class="p-4">
+    <div class="box-border p-4" style="min-height: var(--ga-main-view-height)">
         <el-row :gutter="16">
             <el-col :xs="24" :md="10" :lg="8">
                 <el-card v-loading="loading" shadow="never">
@@ -207,6 +207,7 @@ const submitPassword = async () => {
                     <ga-table
                         v-model:page="logPage"
                         v-model:limit="logLimit"
+                        :fill="false"
                         :loading="logLoading"
                         :list="logList"
                         :total="logTotal"

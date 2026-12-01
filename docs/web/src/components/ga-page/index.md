@@ -10,12 +10,12 @@
 import GaPage from '@/components/ga-page/index.vue'
 ```
 
-`minHeight` 非空时加 `ga-page--stretch`，并把该值同时写成页面高度。只写 `min-height` 时，flex 不会把空白分给内部表格。供内部 [ga-table](../ga-table/index.md) 的 `fill` 分配高度。未透传 `el-card` 的 `header-class` 等。
+`fill` 时页面高度等于布局变量 `--ga-main-view-height`（主视口 `calc(100vh - 70px)`），卡片在这块高度里 flex，内部 [ga-table](../ga-table/index.md) 的 `fill` 滚动表体。`minHeight` 只做最小高度，内容更高时由主区域滚动。未透传 `el-card` 的 `header-class` 等。
 
 ## 推荐使用场景
 
 - 整页需要统一内边距 + `el-card` 外壳。
-- 内部放 `ga-table` 且要 `fill` 撑满时，设 `minHeight`。分页数据用 [usePaginatedList](../../composables/usePaginatedList.md)。
+- 内部放 `ga-table` 且要撑满主视口时，设 `fill`。分页数据用 [usePaginatedList](../../composables/usePaginatedList.md)。
 - 弹窗/抽屉里的内容、或页面已有自己的 `el-card` 布局：用 `div` / 裸 `el-card`。
 
 ## Props / 事件 / 插槽
@@ -25,7 +25,8 @@ import GaPage from '@/components/ga-page/index.vue'
 | `title` | `string` | — | 无 `header` 插槽时作为页头文本 |
 | `shadow` | `'always' \| 'hover' \| 'never'` | `'never'` | `el-card` 的 `shadow` |
 | `padding` | `'none' \| 'sm' \| 'md' \| 'lg'` | `'md'` | 外层 padding；`none` 时卡片 `body-style` 为 `padding:0` |
-| `minHeight` | `string` | `''` | 非空时作为页面确定高度并启用 stretch，内部 `ga-table` 的 `fill` 才能撑满 |
+| `fill` | `boolean` | `false` | 撑满主视口并锁住高度，表体在卡片内滚动 |
+| `minHeight` | `string` | `''` | 最小高度。不锁死高度，超出部分由主区域滚动 |
 
 事件：无。
 
@@ -43,7 +44,7 @@ import GaPage from '@/components/ga-page/index.vue'
 import GaPage from '@/components/ga-page/index.vue'
 </script>
 <template>
-  <ga-page padding="sm" min-height="max(calc(100vh - 100px), 400px)">
+  <ga-page fill padding="sm">
     <!-- 列表、表单 -->
   </ga-page>
 </template>

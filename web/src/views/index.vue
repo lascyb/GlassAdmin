@@ -113,7 +113,7 @@ onMounted(() => {
 </script>
 
 <template>
-    <div class="workbench p-4" style="min-height: calc(100vh - 120px)">
+    <div class="workbench box-border p-4" style="min-height: var(--ga-main-view-height)">
         <div class="welcome mb-4 flex flex-wrap items-center justify-between gap-3">
             <h1 class="m-0 text-xl font-semibold tracking-tight text-ga-text">
                 {{ greeting }}，{{ displayName }}

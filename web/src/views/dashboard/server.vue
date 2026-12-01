@@ -233,7 +233,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <ga-page padding="md" min-height="calc(100vh - 120px)">
+    <ga-page padding="md" min-height="var(--ga-main-view-height)">
         <template #header>
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <span>服务器性能</span>
