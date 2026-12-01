@@ -12,7 +12,7 @@
 import GaTable from '@/components/ga-table/index.vue'
 ```
 
-`fill` 为 true 时 flex 撑满高度，滚动由 `el-table` 的 `height="100%"` 处理。弹窗内 `:fill="false"`。固定：`highlight-current-row`；分页 `layout` 为 `total, sizes, prev, pager, next`，带 `background`。未透传 `row-key`、`span-method` 等。
+`fill` 为 true 时 flex 撑满高度。表体区域用 `flex: 1 1 0` 和 `height: 0`，让 `el-table` 的 `height="100%"` 落到剩余空间，而不是停在行高。弹窗内 `:fill="false"`。固定：`highlight-current-row`；分页 `layout` 为 `total, sizes, prev, pager, next`，带 `background`。未透传 `row-key`、`span-method` 等。
 
 ## 推荐使用场景
 

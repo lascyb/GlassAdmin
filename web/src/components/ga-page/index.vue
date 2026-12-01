@@ -31,7 +31,7 @@ const paddingVar: Record<string, string> = {
         :class="{ 'ga-page--stretch': !!minHeight }"
         :style="{
             padding: paddingVar[padding],
-            minHeight: minHeight || undefined,
+            '--ga-page-stretch-height': minHeight || undefined,
         }"
     >
         <el-card :shadow="shadow" :body-style="padding === 'none' ? 'padding:0' : undefined">
@@ -47,6 +47,11 @@ const paddingVar: Record<string, string> = {
 .ga-page--stretch {
     display: flex;
     flex-direction: column;
+    box-sizing: border-box;
+    /* 同时写成 height，flex 子项才能分到视口剩余高度；只写 min-height 时表格撑不满 */
+    height: var(--ga-page-stretch-height);
+    min-height: var(--ga-page-stretch-height);
+    overflow: hidden;
 }
 
 .ga-page--stretch :deep(.el-card) {
@@ -61,5 +66,6 @@ const paddingVar: Record<string, string> = {
     display: flex;
     flex-direction: column;
     min-height: 0;
+    overflow: auto;
 }
 </style>

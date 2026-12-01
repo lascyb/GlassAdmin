@@ -83,7 +83,6 @@ const onSizeChange = () => emit('load')
 .ga-table {
     --el-table-border-color: var(--ga-color-border-lighter);
     --el-table-header-bg-color: var(--ga-color-fill-light);
-    --ga-table-body-min-height: 360px;
     display: flex;
     flex-direction: column;
 }
@@ -101,7 +100,9 @@ const onSizeChange = () => emit('load')
 
 .ga-table--fill .ga-table__main {
     flex: 1 1 0;
-    min-height: var(--ga-table-body-min-height);
+    /* 高度由 flex 分配；height:0 让 el-table 的 height:100% 能落到剩余空间 */
+    height: 0;
+    min-height: 0;
     overflow: hidden;
 }
 

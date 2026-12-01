@@ -10,7 +10,7 @@
 import GaPage from '@/components/ga-page/index.vue'
 ```
 
-`minHeight` 非空时加 `ga-page--stretch`，供内部 [ga-table](../ga-table/index.md) 的 `fill` 分配高度。未透传 `el-card` 的 `header-class` 等。
+`minHeight` 非空时加 `ga-page--stretch`，并把该值同时写成页面高度。只写 `min-height` 时，flex 不会把空白分给内部表格。供内部 [ga-table](../ga-table/index.md) 的 `fill` 分配高度。未透传 `el-card` 的 `header-class` 等。
 
 ## 推荐使用场景
 
@@ -25,7 +25,7 @@ import GaPage from '@/components/ga-page/index.vue'
 | `title` | `string` | — | 无 `header` 插槽时作为页头文本 |
 | `shadow` | `'always' \| 'hover' \| 'never'` | `'never'` | `el-card` 的 `shadow` |
 | `padding` | `'none' \| 'sm' \| 'md' \| 'lg'` | `'md'` | 外层 padding；`none` 时卡片 `body-style` 为 `padding:0` |
-| `minHeight` | `string` | `''` | CSS `min-height`；非空启用 stretch |
+| `minHeight` | `string` | `''` | 非空时作为页面确定高度并启用 stretch，内部 `ga-table` 的 `fill` 才能撑满 |
 
 事件：无。
 
