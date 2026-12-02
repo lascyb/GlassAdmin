@@ -98,7 +98,8 @@ const onSizeChange = () => emit('load')
     min-width: 0;
 }
 
-.ga-table--fill .ga-table__main {
+/* 只压直接子级。抽屉里的另一张 ga-table 也在本表内部，不能被这条 height:0 一起压扁 */
+.ga-table--fill > .ga-table__main {
     flex: 1 1 0;
     /* 高度由 flex 分配；height:0 让 el-table 的 height:100% 能落到剩余空间 */
     height: 0;
